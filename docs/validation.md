@@ -50,8 +50,28 @@ Codex also fetched the [published server commit](https://github.com/oikumene-wor
 without authentication. The manual build matched the server used on the
 devices byte for byte. In a separate CLI rehearsal with fake ADB and a
 local loopback socket, all 480,000 synthetic stereo frames, the receipt,
-output permissions and simulated cleanup matched expectations. The public
-Python command has not yet been run on a physical device.
+output permissions and simulated cleanup matched expectations.
+
+### Public command on a Galaxy A36
+
+On 20 December 2026 Codex ran the [published Python command](https://github.com/oikumene-works/android-test-helpers/blob/68c3d6b877ed4e8cea093b94fe3e5a2760f6cae8/tools/capture_accessibility_audio.py)
+from a fresh checkout with the server rebuilt from the public source.
+The Galaxy A36 ran Android 17 and TalkBack 17.2 in Finnish. Both media
+and accessibility audio were routed to Bluetooth A2DP headphones.
+The command rejected a different foreground package and refused to
+record with TalkBack disabled. Neither attempt saved a clip.
+
+Codex recorded two clips with TalkBack enabled, using the same test app
+and synthetic data as in the local launcher trial. On replay, Codex heard
+the focus cue, button label and activation hint in the 10-second clip.
+The 11-second clip contained one announcement of the new heading after
+activation. A separate accessibility probe confirmed focus on that
+heading. Both WAV files matched their recorded hashes and expected
+frame counts.
+
+Codex verified removal of the temporary server and test packages and
+restoration of the initial settings. This run checked recorded speech.
+There was no separate live listening assessment.
 
 ### Earlier device observations
 

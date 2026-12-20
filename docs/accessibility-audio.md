@@ -4,8 +4,8 @@ Use [capture_accessibility_audio.py](../tools/capture_accessibility_audio.py)
 to hear what TalkBack announced after one action. For example, record a
 button activation and listen for a repeated heading. Check actual accessibility
 focus separately. Codex wrote this guide and tested the public command
-offline. The [device observations](validation.md#accessibility-audio) come
-from the server prototype and an earlier local launcher.
+offline and on a [Samsung Galaxy A36](validation.md#public-command-on-a-galaxy-a36).
+The earlier three-device comparison used the server prototype.
 
 **Use a controlled test phone with synthetic content and permission to record.**
 The filter selects the Android audio usage `USAGE_ASSISTANCE_ACCESSIBILITY`
