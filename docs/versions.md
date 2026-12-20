@@ -26,11 +26,16 @@ that directory's absolute path, for example:
 
 ```sh
 python3 -B "$HELPERS_CHECKOUT/tools/capture_phase.py" --help
+python3 -B "$HELPERS_CHECKOUT/tools/capture_accessibility_audio.py" --help
 python3 -B "$HELPERS_CHECKOUT/tools/check_network_coverage.py" --help
 ```
 
-For a real capture, supply the current test's arguments from the
-[capture guide](capture.md). Build its optional JAR/APK from this checkout too.
+For a phase capture, follow the [capture guide](capture.md). Build its
+optional JAR/APK from this checkout too. For audio, follow the separate
+[server build instructions](accessibility-audio.md#build-the-matching-server).
+Keep the scrcpy commit and server hash with the helper revision. The audio
+receipt records the hash of the verified build.
+
 Do not edit a fixed checkout or change its revision while a test references it.
 Detached HEAD prevents accidental branch movement, not file editing; check
 the working tree again when recording the test's result.

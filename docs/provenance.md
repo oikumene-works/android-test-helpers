@@ -30,6 +30,16 @@ inside the imported code are retained to preserve the checked implementation.
 They do not imply F-Droid affiliation. This collection is independently
 maintained.
 
+## Accessibility audio addition
+
+On 20 December 2026 Codex adapted its own local TalkBack recorder and
+tests for this collection at the operator's request. The public Python
+command takes explicit device, route, package, output and server arguments.
+It has no dependency on the original project's scripts or settings.
+Codex implemented and tested the changes, reviewed the separate server
+source and wrote the [guide](accessibility-audio.md). The original import
+manifest predates these files.
+
 ## External references and dependencies
 
 The review found no vendored third-party implementation, copied license header
@@ -51,10 +61,16 @@ a substitute for checking any file copied in a future change. See
 
 | Dependency | How used | Redistribution in this repository |
 | --- | --- | --- |
+| [Oikumene Works scrcpy fork](https://github.com/oikumene-works/scrcpy/commit/5d68ffb5d9ad312863e1ebb2c4266b956bb1fff4) | Separate experimental Android server for accessibility audio, based on [Genymobile scrcpy](https://github.com/Genymobile/scrcpy). | None. Build separately from the pinned source under its [Apache License 2.0](https://github.com/oikumene-works/scrcpy/blob/5d68ffb5d9ad312863e1ebb2c4266b956bb1fff4/LICENSE). |
 | Python and standard library | Execute scripts, parse files and run checks. | None; use your installed distribution and its license. |
 | Android platform-tools / ADB | Explicit command-line connection for device capture. | None; provided by the caller. |
 | Android SDK platform and build-tools | Compile the optional sources; platform jars are classpath/library inputs. | No SDK, platform jar, tool binary, generated JAR or APK is shipped. |
 | JDK | `javac` and `keytool` for local builds. | None; use your chosen distribution and its terms. |
+
+The Python audio client sends options to the external server through ADB.
+Codex implemented the usage filter in the fork. The server source and
+binary stay outside this collection. The audio client needs a local ADB
+server and a matching build for recording. Its offline tests use substitutes.
 
 The builders package this collection's compiled helper classes and manifest.
 They do not copy the platform jars into the output. The temporary APK signing

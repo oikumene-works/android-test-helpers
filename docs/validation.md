@@ -37,6 +37,45 @@ capture was not changed. This is interpretation and synthetic CLI validation,
 not a new phone or emulator run. All 62 local tests passed on Linux with
 Python 3.14.7 after this change.
 
+## Accessibility audio
+
+On 20 December 2026 Codex generalized an earlier local TalkBack recorder
+and tested the [public helper](accessibility-audio.md) on Linux x86-64.
+The 17 offline tests cover target and route checks, startup, fragmented
+audio reads, stream limits, private output, digital silence, failure to
+write a receipt, interruption, server hash mismatch and cleanup failures.
+The full suite passed with Python 3.14.10.
+
+Codex also fetched the [published server commit](https://github.com/oikumene-works/scrcpy/commit/5d68ffb5d9ad312863e1ebb2c4266b956bb1fff4)
+without authentication. The manual build matched the server used on the
+devices byte for byte. In a separate CLI rehearsal with fake ADB and a
+local loopback socket, all 480,000 synthetic stereo frames, the receipt,
+output permissions and simulated cleanup matched expectations. The public
+Python command has not yet been run on a physical device.
+
+### Earlier device observations
+
+Codex ran these controlled experiments, listened to the files and checked
+the PCM samples. The operator supplied the devices and reported what was
+audible during the listening comparisons.
+
+| Device | Observation with the server prototype |
+| --- | --- |
+| Samsung SM-X210, Android 16 | Filtered playback without duplication retained TalkBack and focus cues. Separate media and notification tone controls produced silent files. |
+| Samsung Galaxy A36, Android 17 | With duplication off, the operator heard the melody on Bluetooth headphones. Codex heard the focus cue and speech without the melody in the overlapping recording. |
+| Pixel 9a, GrapheneOS on Android 17 | The same separation held. With an unfiltered server and duplication off, the recording included both sounds and the listener heard neither. |
+
+With duplication enabled, the filtered recordings were silent on all three
+devices. On both phones the operator heard speech and the melody together.
+A silent file cannot establish that TalkBack was silent on the device.
+
+In a separate A36 check using the local launcher, Codex replayed a button
+label and activation hint, then a single heading announcement after activation.
+A separate focus check confirmed the heading. The operator connected the
+headphones. Codex made the listening judgments for that check. These
+observations do not establish compatibility with other devices, Android
+versions or speech services. Private recordings remain outside this repository.
+
 ## Previously recorded device evidence
 
 The initial publication preserves the helper source bytes from the local
